@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Fotos con GPS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <ion-button expand="full" (click)="addPhotoToGallery()">
+    Tomar Foto y Guardar Ubicación
+  </ion-button>
+
+
+  <ion-list>
+    <ion-item *ngFor="let item of photoService.photos">
+      <ion-thumbnail slot="start">
+        
+        <img [src]="item.photoPath">
+      </ion-thumbnail>
+      <ion-label>
+        <a [href]="item.link" target="_blank">Ver en Google Maps</a>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
